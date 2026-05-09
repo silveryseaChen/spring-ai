@@ -1,0 +1,29 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: chy-mcp-client
+  ai:
+    openai:
+      api-key: sk-39fab766e8382a68b7abf45a02a4634e0d7c2a4b393ab5b3d6fa314688b6c1a2
+      base-url: https://gmn.chuangzuoli.com
+      # completion-url: /v4/chat/completions
+      chat:
+        options:
+          model: gpt-5.4
+          thinking:
+            type: disabled
+          # stream: false
+    mcp:
+      client:
+        stdio:
+          servers-configuration: classpath:mcp-servers-config.json
+        streamable-http:
+          connections:
+            chy-mcp-server:
+              url: http://localhost:8082
+              endpoint: /mcp
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    org.springframework.ai.chat.client.advisor: DEBUG

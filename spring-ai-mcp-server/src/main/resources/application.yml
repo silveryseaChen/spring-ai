@@ -1,0 +1,27 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: spring-ai-mcp-server
+  ai:
+    openai:
+      api-key: sk-39fab766e8382a68b7abf45a02a4634e0d7c2a4b393ab5b3d6fa314688b6c1a2
+      base-url: https://gmn.chuangzuoli.com
+      # completion-url: /v4/chat/completions
+      chat:
+        options:
+          model: gpt-5.4
+          thinking:
+            type: disabled
+    mcp:
+      server:
+        name: chy-mcp-server
+        version: 0.0.1
+        protocol: STATELESS
+        type: SYNC
+        stdio: false
+        mcp-endpoint: /chy/mcp
+        stateless:
+          mcp-endpoint: /chy/mcp
+
+

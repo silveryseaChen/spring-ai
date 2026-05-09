@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai
+  datasource:
+    url: jdbc:mysql://localhost:3306/ai?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ai_opr
+    password: ai123123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  ai:
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+            #platform: mariadb
+            schema: classpath:org/springframework/ai/chat/memory/repository/jdbc/schema-mariadb.sql
+    zhipuai:
+      api-key: fd2831fc4b884c82b68d66d899e04fab.GQqT4r78lq0MZfko
+      base-url: https://open.bigmodel.cn/api/paas
+      completion-url: /v4/chat/completions
+      chat:
+        options:
+          model: glm-4.7-flash
+          thinking:
+            type: disabled
+    openai:
+      api-key: sk-39fab766e8382a68b7abf45a02a4634e0d7c2a4b393ab5b3d6fa314688b6c1a2
+      base-url: https://gmn.chuangzuoli.com
+      # completion-url: /v4/chat/completions
+      chat:
+        options:
+          model: gpt-5.4
+          thinking:
+            type: disabled
+          # stream: false
+    deepseek:
+      api-key: sk-39fab766e8382a68b7abf45a02a4634e0d7c2a4b393ab5b3d6fa314688b6c1a2
+      base-url: https://api.deepseek.com
+      # completion-path: /chat/completions
+      chat:
+        options:
+          model: deepseek-chat
+          # thinking:
+          #   type: disabled
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    org.springframework.ai.chat.client.advisor: DEBUG
